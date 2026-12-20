@@ -4,13 +4,31 @@ import BentoCard from '../../Components/BentoCard.jsx';
 
 
 
-export default function SolvedWidget({ total, allTimeStats }) {
-  const totalSolved = total?.[0]?.count || 0;
+export default function SolvedWidget({ total, allTimeStats, connected = true }) {
+  const totalSolved = connected ? (total?.[0]?.count ?? 0) : null;
 
   const difficulties = [
-    { label: 'Easy', count: total && total[1] ? total[1].count : 0, pct: (total && total[1] ? (total[1].count / totalSolved * 100).toFixed(1) : 0), color: '#4edea3' },
-    { label: 'Medium', count: total && total[2] ? total[2].count : 0, pct: (total && total[2] ? (total[2].count / totalSolved * 100).toFixed(1) : 0), color: '#ffb95f' },
-    { label: 'Hard', count: total && total[3] ? total[3].count : 0, pct: (total && total[3] ? (total[3].count / totalSolved * 100).toFixed(1) : 0), color: '#ffb4ab' },
+    {
+      label: 'Easy',
+      count: connected ? (total?.[1]?.count ?? 0) : '—',
+      pct: connected && totalSolved && total?.[1] ? ((total[1].count / totalSolved) * 100).toFixed(1) : 0,
+      pctLabel: connected && totalSolved && total?.[1] ? ((total[1].count / totalSolved) * 100).toFixed(1) : '—',
+      color: '#4edea3',
+    },
+    {
+      label: 'Medium',
+      count: connected ? (total?.[2]?.count ?? 0) : '—',
+      pct: connected && totalSolved && total?.[2] ? ((total[2].count / totalSolved) * 100).toFixed(1) : 0,
+      pctLabel: connected && totalSolved && total?.[2] ? ((total[2].count / totalSolved) * 100).toFixed(1) : '—',
+      color: '#ffb95f',
+    },
+    {
+      label: 'Hard',
+      count: connected ? (total?.[3]?.count ?? 0) : '—',
+      pct: connected && totalSolved && total?.[3] ? ((total[3].count / totalSolved) * 100).toFixed(1) : 0,
+      pctLabel: connected && totalSolved && total?.[3] ? ((total[3].count / totalSolved) * 100).toFixed(1) : '—',
+      color: '#ffb4ab',
+    },
   ];
 
 
@@ -26,9 +44,11 @@ export default function SolvedWidget({ total, allTimeStats }) {
         <div className="flex items-baseline flex-wrap gap-2 sm:gap-3 mt-2">
           <span className="text-4xl sm:text-[48px] font-bold text-[#4edea3] font-['Plus_Jakarta_Sans'] leading-tight"
             style={{ textShadow: '0 0 10px rgba(78,222,163,0.3)' }}>
-            {totalSolved}
+            {totalSolved != null ? totalSolved : '—'}
           </span>
-          <span className="text-sm sm:text-[16px] text-[#c7c4d7]">/ {allTimeStats}</span>
+          {allTimeStats != null && (
+            <span className="text-sm sm:text-[16px] text-[#c7c4d7]">/ {allTimeStats}</span>
+          )}
         </div>
       </div>
 
@@ -39,7 +59,7 @@ export default function SolvedWidget({ total, allTimeStats }) {
               <span className="text-[12px] font-['JetBrains_Mono']" style={{ color: d.color }}>
                 {d.label} {d.count}
               </span>
-              <span className="text-[12px] font-['JetBrains_Mono'] text-[#c7c4d7]">({d.pct}%)</span>
+              <span className="text-[12px] font-['JetBrains_Mono'] text-[#c7c4d7]">({d.pctLabel}%)</span>
             </div>
             <div className="h-1.5 w-full bg-[#2d3449] rounded-full overflow-hidden">
               <div className="h-full rounded-full transition-all duration-700" style={{ width: `${d.pct}%`, backgroundColor: d.color }} />

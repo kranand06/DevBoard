@@ -36,14 +36,14 @@ function getCurrentStreak(submissionCalendar) {
   return currentStreak;
 }
 
-export default function StreakTracker({ userCalendar }) {
-  const currentStreak = getCurrentStreak(
-    userCalendar?.submissionCalendar
-  );
+export default function StreakTracker({ userCalendar, connected = true }) {
+  const currentStreak = connected
+    ? getCurrentStreak(userCalendar?.submissionCalendar)
+    : null;
 
   // LeetCode's provided `streak` value is the maximum streak.
-  const maxStreak = userCalendar?.streak || 0;
-  const activeDays = userCalendar?.totalActiveDays || 0;
+  const maxStreak = connected ? (userCalendar?.streak ?? 0) : null;
+  const activeDays = connected ? (userCalendar?.totalActiveDays ?? 0) : null;
   const activeYears = userCalendar?.activeYears || [];
 
   return (
@@ -78,10 +78,12 @@ export default function StreakTracker({ userCalendar }) {
           </div>
 
           <span className="text-xl sm:text-2xl font-bold text-[#ffa116] shrink-0 whitespace-nowrap">
-            {currentStreak}
-            <span className="ml-1 text-xs font-normal text-[#c7c4d7]">
-              days
-            </span>
+            {currentStreak != null ? currentStreak : '—'}
+            {currentStreak != null && (
+              <span className="ml-1 text-xs font-normal text-[#c7c4d7]">
+                days
+              </span>
+            )}
           </span>
         </div>
 
@@ -98,10 +100,12 @@ export default function StreakTracker({ userCalendar }) {
           </div>
 
           <span className="text-xl sm:text-2xl font-bold text-[#4edea3] shrink-0 whitespace-nowrap">
-            {maxStreak}
-            <span className="ml-1 text-xs font-normal text-[#c7c4d7]">
-              days
-            </span>
+            {maxStreak != null ? maxStreak : '—'}
+            {maxStreak != null && (
+              <span className="ml-1 text-xs font-normal text-[#c7c4d7]">
+                days
+              </span>
+            )}
           </span>
         </div>
 
@@ -118,7 +122,7 @@ export default function StreakTracker({ userCalendar }) {
           </div>
 
           <span className="text-xl sm:text-2xl font-bold text-[#c0c1ff] shrink-0">
-            {activeDays}
+            {activeDays != null ? activeDays : '—'}
           </span>
         </div>
       </div>

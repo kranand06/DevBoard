@@ -21,6 +21,7 @@ function getLanguageLetter(languageName) {
 
 export default function LanguageProficiency({
   languageProblemCount = [],
+  connected = true,
 }) {
   const languages = [...languageProblemCount].sort(
     (a, b) => b.problemsSolved - a.problemsSolved
@@ -40,18 +41,20 @@ export default function LanguageProficiency({
           </h3>
 
           <p className="mt-1 text-xs text-[#c7c4d7]">
-            {totalSolved} problems solved across languages
+            {connected ? `${totalSolved} problems solved across languages` : 'Problems solved across languages'}
           </p>
         </div>
 
         <span className="rounded-lg bg-[#4edea3]/10 px-2.5 py-1 text-xs font-medium text-[#4edea3] whitespace-nowrap shrink-0">
-          {languages.length} languages
+          {connected ? `${languages.length} languages` : '—'}
         </span>
       </div>
 
       {languages.length === 0 ? (
         <p className="text-sm text-[#c7c4d7]">
-          No language-solving data available.
+          {connected
+            ? 'No language-solving data available.'
+            : 'Connect your LeetCode handle to view language proficiency.'}
         </p>
       ) : (
         <div className="space-y-4">

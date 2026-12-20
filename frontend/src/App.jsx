@@ -2,6 +2,7 @@ import { BrowserRouter, Outlet, Route, Routes } from "react-router-dom"
 import Login from "./pages/auth/Login";
 import Error404 from "./Components/Error404";
 import Signup from "./pages/auth/Signup";
+import SetupPlatforms from "./pages/auth/SetupPlatforms";
 import { Toaster } from "react-hot-toast";
 import Home from "./Components/Home";
 import UserProvider from "./context/UserContext";
@@ -35,6 +36,7 @@ function App() {
                   <Route path="/signup" element={<Signup />} />
                 </Route>
                 <Route element={<ProtectedRoute />}>
+                  <Route path="/setup-platforms" element={<SetupPlatforms />} />
                   <Route path="/dashboard" element={<DashboardPage />} />
                   <Route path="/github" element={<GitHubPage />} />
                   <Route path="/leetcode" element={<LeetCodePage />} />

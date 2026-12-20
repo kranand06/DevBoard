@@ -9,7 +9,9 @@ export default function GlobalRank({ rank }) {
         <span className="material-symbols-outlined text-[#4edea3] text-2xl sm:text-3xl">public</span>
       </div>
       <h3 className="text-[16px] sm:text-[18px] text-[#c7c4d7] font-['Plus_Jakarta_Sans'] mb-1.5 sm:mb-2">Global Ranking</h3>
-      <p className="text-2xl sm:text-[32px] font-semibold text-[#dae2fd] font-['Plus_Jakarta_Sans'] break-words">{rank.toLocaleString('en-IN')}</p>
+      <p className="text-2xl sm:text-[32px] font-semibold text-[#dae2fd] font-['Plus_Jakarta_Sans'] break-words">
+        {rank ? rank.toLocaleString('en-IN') : '—'}
+      </p>
       {/* <p className="text-[12px] text-[#4edea3] mt-2 flex items-center gap-1 font-['JetBrains_Mono']">
         <span className="material-symbols-outlined text-[14px]">arrow_upward</span>
         Top 99.9%

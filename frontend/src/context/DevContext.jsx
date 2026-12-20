@@ -18,14 +18,35 @@ export default function DevProvider({ children }) {
     const [codeforcesdata, setCodeforcesData] = useState(null);
     const [handle, setHandle] = useState(null);
     const [data, setData] = useState(null);
+    const [loading, setLoading] = useState(Boolean(localStorage.getItem("token")));
 
+    const applyPlatformData = (platform) => {
+        if (!platform) return;
+        setData(platform);
+        setGithubData(platform.githubData ?? null);
+        setLeetcodeData(platform.leetcodeData ?? null);
+        setCodechefData(platform.codechefData ?? null);
+        setCodeforcesData(platform.codeforcesData ?? null);
+        setHandle(platform.handle ?? null);
+    };
+
+    const clearPlatformData = () => {
+        setData(null);
+        setGithubData(null);
+        setLeetcodeData(null);
+        setCodechefData(null);
+        setCodeforcesData(null);
+        setHandle(null);
+    };
 
     const fetchData = async () => {
         const token = localStorage.getItem("token");
-        if (!token) {
-            console.error("No token found in localStorage.");
+        if (!token || !user) {
+            clearPlatformData();
+            setLoading(false);
             return;
         }
+        setLoading(true);
         try {
             const res = await axios.get(`${API_URL}/api/dev/stats`, {
                 headers: {
@@ -34,21 +55,18 @@ export default function DevProvider({ children }) {
             });
             const data = res.data;
             if (res.status === 200) {
-                setData(data);
-                setGithubData(data.githubData);
-                setLeetcodeData(data.leetcodeData);
-                setCodechefData(data.codechefData);
-                setCodeforcesData(data.codeforcesData);
-                setHandle(data.handle);
+                applyPlatformData(data);
             } else {
-                console.error("Error fetching data:", data.message);
+                console.error("Error fetching data:", data?.message);
             }
         } catch (error) {
             console.error("Error fetching data:", error);
+        } finally {
+            setLoading(false);
         }
     };
 
-        useEffect(() => {
+    useEffect(() => {
         fetchData();
     }, [user]);
 
@@ -66,20 +84,13 @@ export default function DevProvider({ children }) {
                 },
             });
             const data = res?.data?.platform;
-            if (res.status === 200) {
-                setData(data);
-                setGithubData(data.githubData);
-                setLeetcodeData(data.leetcodeData);
-                setCodechefData(data.codechefData);
-                setCodeforcesData(data.codeforcesData);
-                setHandle(data.handle);
-                // console.log(data)
+            if (res.status === 200 && data) {
+                applyPlatformData(data);
                 toast.success("Stats refreshed Successfully")
             } else {
                 toast.error("Error fetching data");
-                console.error("Error fetching data:", data.message);
+                console.error("Error fetching data:", res?.data?.message);
             }
-            // console.log(data);
         } catch (error) {
             toast.error("Error fetching data");
             console.log("Error updating platform", error)
@@ -92,17 +103,12 @@ export default function DevProvider({ children }) {
 
     const updatePlatform = async (form) => {
         const token = localStorage.getItem("token")
-        // const leetcodeHandle = form?.leetcodeHandle || undefined;
-        // const codeforcesHandle = form?.codeforcesHandle || undefined;
-        // const codechefHandle = form?.codechefHandle || undefined;
-        // const githubHandle = form?.githubHandle || undefined;
 
         if (!token) {
             console.log("No token provided")
-            return;
+            return false;
         }
         try {
-            console.log(form);
             const res = await axios.put(
                 `${API_URL}/api/dev/platform`,
                 form,
@@ -113,29 +119,25 @@ export default function DevProvider({ children }) {
                 },
             );
             const data = res?.data?.platform;
-            if (res.status === 200) {
-                setData(data);
-                setGithubData(data.githubData);
-                setLeetcodeData(data.leetcodeData);
-                setCodechefData(data.codechefData);
-                setCodeforcesData(data.codeforcesData);
-                setHandle(data.handle);
+            if (res.status === 200 && data) {
+                applyPlatformData(data);
                 toast.success("Platform Updated Successfully")
+                return true;
             } else {
                 toast.error("Error fetching data");
-                console.error("Error fetching data:", data.message);
+                console.error("Error fetching data:", res?.data?.message);
+                return false;
             }
-            // console.log(data);
         } catch (error) {
             toast.error("Error fetching data");
             console.log("Error updating platform", error)
+            return false;
         }
     }
 
 
     return (
-        // <DevContext.Provider value={{ user, setUser, token, setToken, login, signup, logout, platform, setPlatform }}>
-        <DevContext.Provider value={{ githubdata, leetcodedata, codechefdata, codeforcesdata, data, handle, updatePlatform, refreshData }}>
+        <DevContext.Provider value={{ githubdata, leetcodedata, codechefdata, codeforcesdata, data, handle, loading, updatePlatform, refreshData }}>
             {children}
         </DevContext.Provider>
     );

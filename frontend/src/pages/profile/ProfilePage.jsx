@@ -24,14 +24,15 @@ export default function ProfilePage() {
   
 
 
-  const formatedate =(date)=>{
+  const formatedate = (date) => {
+    if (!date) return '—';
     const dateObject = new Date(date);
-    const formattedDate = dateObject.toLocaleDateString('en-US', {
-    month: 'short',
-    year: 'numeric'
-  })
-  return formattedDate;
-  }
+    if (Number.isNaN(dateObject.getTime())) return '—';
+    return dateObject.toLocaleDateString('en-US', {
+      month: 'short',
+      year: 'numeric',
+    });
+  };
 
   return (
     <Layout title="Profile Settings">
@@ -48,10 +49,10 @@ export default function ProfilePage() {
             <h3 className="text-[17px] sm:text-[18px] font-semibold text-[#dae2fd] font-['Plus_Jakarta_Sans'] mb-4">Account Information</h3>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {[
-                { label: 'Full Name', value: user?.name },
-                { label: 'Username', value: `@${user?.username}` },
-                { label: 'Email', value: user?.email },
-                { label: 'Member Since', value:formatedate(user?.createdAt) },
+                { label: 'Full Name', value: user?.name || '—' },
+                { label: 'Username', value: user?.username ? `@${user.username}` : '—' },
+                { label: 'Email', value: user?.email || '—' },
+                { label: 'Member Since', value: formatedate(user?.createdAt) },
               ].map((f) => (
                 <div key={f.label} className="min-w-0">
                   <label className="text-[10px] text-[#908fa0] uppercase tracking-wider font-['JetBrains_Mono'] block mb-1">
@@ -78,15 +79,24 @@ export default function ProfilePage() {
                 { label: 'CodeChef', value: handle?.codechefHandle, icon: 'military_tech', color: '#ffb95f' },
                 { label: 'GitHub', value: handle?.githubHandle, icon: 'terminal', color: '#dae2fd' },
                 { label: 'Codeforces', value: handle?.codeforcesHandle, icon: 'trending_up', color: '#ffb4ab' },
-              ].map((p) => (
-                <div key={p.label} className="flex items-center gap-3 p-3 bg-[#131b2e] rounded-lg border border-[#464554] min-w-0">
-                  <span className="material-symbols-outlined text-base flex-shrink-0" style={{ color: p.color }}>{p.icon}</span>
-                  <div className="min-w-0">
-                    <span className="text-[10px] text-[#908fa0] font-['JetBrains_Mono'] block">{p.label}</span>
-                    <span className="text-[14px] text-[#dae2fd] font-['JetBrains_Mono'] truncate block">@{p.value ?? '—'}</span>
+              ].map((p) => {
+                const trimmed = typeof p.value === 'string' ? p.value.trim() : '';
+                return (
+                  <div key={p.label} className="flex items-center gap-3 p-3 bg-[#131b2e] rounded-lg border border-[#464554] min-w-0">
+                    <span className="material-symbols-outlined text-base flex-shrink-0" style={{ color: p.color }}>{p.icon}</span>
+                    <div className="min-w-0">
+                      <span className="text-[10px] text-[#908fa0] font-['JetBrains_Mono'] block">{p.label}</span>
+                      <span
+                        className={`text-[14px] font-['JetBrains_Mono'] truncate block ${
+                          trimmed ? 'text-[#dae2fd]' : 'text-[#908fa0]'
+                        }`}
+                      >
+                        {trimmed ? `@${trimmed}` : 'Not connected'}
+                      </span>
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 

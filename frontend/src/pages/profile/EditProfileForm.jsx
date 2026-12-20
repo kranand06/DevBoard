@@ -29,7 +29,7 @@ export default function EditProfileForm({ onClose }) {
     event.preventDefault();
 
     const updatedHandles = Object.fromEntries(
-      HANDLES.filter(({ key }) => touched[key]).map(({ key }) => [key, form[key] ?? '']),
+      HANDLES.filter(({ key }) => touched[key]).map(({ key }) => [key, (form[key] ?? '').trim()]),
     );
 
     if (!Object.keys(updatedHandles).length) {

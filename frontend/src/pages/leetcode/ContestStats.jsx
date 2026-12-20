@@ -6,14 +6,14 @@ function formatRank(rank) {
   return rank ? `#${Number(rank).toLocaleString()}` : '—';
 }
 
-export default function ContestStats({ contestRanking }) {
+export default function ContestStats({ contestRanking, connected = true }) {
   const rating = contestRanking?.rating
     ? Math.round(contestRanking.rating)
     : 0;
 
   const globalRanking = contestRanking?.globalRanking || 0;
   const topPercentage = contestRanking?.topPercentage || 0;
-  const attendedContests = contestRanking?.attendedContestsCount || 0;
+  const attendedContests = connected ? (contestRanking?.attendedContestsCount ?? 0) : null;
 
   return (
     <BentoCard className="p-5 sm:p-6 md:col-span-6 lg:col-span-4">
@@ -73,7 +73,7 @@ export default function ContestStats({ contestRanking }) {
           </span>
 
           <span className="text-xs sm:text-sm font-semibold text-[#dae2fd] shrink-0">
-            {attendedContests}
+            {attendedContests != null ? attendedContests : '—'}
           </span>
         </div>
       </div>

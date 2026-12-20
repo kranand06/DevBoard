@@ -48,19 +48,19 @@ const Signup = () => {
         signup(name, username, email, password)
             .then((res) => {
                 if (res.success) {
-                    toast.success("Signup successful!");
-                    nav('/dashboard');
+                    toast.success("Signup successful! Now connect your platforms.");
+                    nav('/setup-platforms', { replace: true });
                 } else {
                     toast.error(res.message);
                 }
-
             })
             .catch((err) => {
                 console.error("Signup error:", err);
                 toast.error("An error occurred. Please try again.");
+            })
+            .finally(() => {
+                setLoading(false);
             });
-        // Simulate an API call
-        setLoading(false);
     };
 
   const handleMouseMove = (e) => {

@@ -16,7 +16,7 @@ const categoryStyles = {
   },
 };
 
-export default function TopTags({ tagProblemCounts = {} }) {
+export default function TopTags({ tagProblemCounts = {}, connected = true }) {
   const topTags = Object.entries(tagProblemCounts)
     .flatMap(([category, categoryTags]) =>
       (categoryTags || []).map((tag) => ({
@@ -36,18 +36,20 @@ export default function TopTags({ tagProblemCounts = {} }) {
           </h3>
 
           <p className="mt-1 text-xs text-[#c7c4d7]">
-            {tags.length} problem categories practised
+            {connected ? `${tags.length} problem categories practised` : 'Problem categories practised'}
           </p>
         </div>
 
         <span className="rounded-lg bg-[#4edea3]/10 px-2.5 py-1 text-xs font-medium text-[#4edea3] whitespace-nowrap shrink-0">
-          Top {topTags.length}
+          {connected ? `Top ${topTags.length}` : '—'}
         </span>
       </div>
 
       {topTags.length === 0 ? (
         <p className="text-sm text-[#c7c4d7]">
-          No tag-solving data available.
+          {connected
+            ? 'No tag-solving data available.'
+            : 'Connect your LeetCode handle to view your top problem tags.'}
         </p>
       ) : (
         <div className="max-h-[250px] space-y-3 overflow-y-auto pr-2 [-ms-overflow-style:none] [scrollbar-width:none]

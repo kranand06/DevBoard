@@ -47,9 +47,9 @@ function createWeeks(contributions = []) {
   return weeks;
 }
 
-export default function ActivityHeatmap({ contributionCalendar }) {
+export default function ActivityHeatmap({ contributionCalendar, connected = true }) {
   const contributions = contributionCalendar?.contributions || [];
-  const totalContributions = contributionCalendar?.total?.lastYear || 0;
+  const totalContributions = connected ? contributionCalendar?.total?.lastYear : null;
   const weeks = createWeeks(contributions);
 
   return (
@@ -64,7 +64,7 @@ export default function ActivityHeatmap({ contributionCalendar }) {
             </h3>
 
             <p className="mt-0.5 text-xs text-[#c7c4d7]">
-              {totalContributions} contributions in the last year
+              {totalContributions != null ? totalContributions : '—'} contributions in the last year
             </p>
           </div>
         </div>
@@ -85,7 +85,9 @@ export default function ActivityHeatmap({ contributionCalendar }) {
 
       {!contributions.length ? (
         <p className="text-sm text-[#c7c4d7]">
-          No contribution data available.
+          {connected
+            ? 'No contribution data available.'
+            : 'Connect your GitHub handle to view your contribution heatmap.'}
         </p>
       ) : (
         <div className="overflow-x-auto pb-1">

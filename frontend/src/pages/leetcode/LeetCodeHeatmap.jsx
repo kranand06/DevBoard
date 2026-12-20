@@ -109,14 +109,14 @@ function createWeeks(submissions) {
   return weeks;
 }
 
-export default function LeetCodeHeatmap({ userCalendar }) {
+export default function LeetCodeHeatmap({ userCalendar, connected = true }) {
   const submissions = parseSubmissionCalendar(
     userCalendar?.submissionCalendar
   );
 
   const weeks = createWeeks(submissions);
-  const totalActiveDays = userCalendar?.totalActiveDays || 0;
-  const streak = userCalendar?.streak || 0;
+  const totalActiveDays = connected ? (userCalendar?.totalActiveDays ?? 0) : null;
+  const streak = connected ? (userCalendar?.streak ?? 0) : null;
 
   return (
     <BentoCard className="md:col-span-12 p-4 sm:p-6 min-w-0">
@@ -131,7 +131,9 @@ export default function LeetCodeHeatmap({ userCalendar }) {
             </h3>
 
             <p className="mt-0.5 text-xs text-[#c7c4d7]">
-              {totalActiveDays} active days in the last year
+              {totalActiveDays != null
+                ? `${totalActiveDays} active days in the last year`
+                : '— active days in the last year'}
             </p>
           </div>
         </div>
@@ -139,7 +141,7 @@ export default function LeetCodeHeatmap({ userCalendar }) {
         <div className="flex items-center gap-1.5 rounded-lg bg-[#222a3d] px-3 py-1.5 self-start shrink-0">
           <Flame size={15} className="text-[#ffa116]" />
           <span className="text-xs font-medium text-[#dae2fd] whitespace-nowrap">
-            {streak} day streak
+            {streak != null ? `${streak} day streak` : '— day streak'}
           </span>
         </div>
       </div>

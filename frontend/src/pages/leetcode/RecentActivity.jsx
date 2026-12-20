@@ -14,6 +14,7 @@ function formatSolvedDate(timestamp) {
 
 export default function RecentActivity({
   questions = [],
+  connected = true,
 }) {
   return (
     <BentoCard className="md:col-span-12 lg:col-span-8 p-5 sm:p-6 flex flex-col justify-between relative overflow-hidden group min-h-[200px]">
@@ -35,7 +36,9 @@ export default function RecentActivity({
 
       {questions.length === 0 ? (
         <p className="text-sm text-[#c7c4d7]">
-          No recent solved questions available.
+          {connected
+            ? 'No recent solved questions available.'
+            : 'Connect your LeetCode handle to view your latest accepted submissions.'}
         </p>
       ) : (
         <div
