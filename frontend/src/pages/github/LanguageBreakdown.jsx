@@ -27,8 +27,8 @@ export default function LanguageBreakdown({ languages }) {
   }));
 
   return (
-    <BentoCard className="md:col-span-4 p-6 flex flex-col min-h-[300px]">
-      <h3 className="text-[18px] font-semibold text-[#dae2fd] font-['Plus_Jakarta_Sans'] mb-6 flex items-center gap-2">
+    <BentoCard className="md:col-span-6 lg:col-span-4 p-5 sm:p-6 flex flex-col min-h-[220px] sm:min-h-[300px]">
+      <h3 className="text-[17px] sm:text-[18px] font-semibold text-[#dae2fd] font-['Plus_Jakarta_Sans'] mb-5 sm:mb-6 flex items-center gap-2">
         <span className="material-symbols-outlined text-[#4edea3]">pie_chart</span>
         Language Ecosystem
       </h3>

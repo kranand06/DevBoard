@@ -51,6 +51,8 @@ export default function TodoForm({ onClose }) {
         className="
           w-full
           max-w-lg
+          max-h-[90vh]
+          overflow-y-auto
           bg-[#222a3d]
           border border-[#464554]
           rounded-2xl
@@ -63,7 +65,8 @@ export default function TodoForm({ onClose }) {
             flex
             items-center
             justify-between
-            p-6
+            p-4
+            sm:p-6
             border-b border-[#464554]
           "
         >
@@ -101,7 +104,7 @@ export default function TodoForm({ onClose }) {
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit} className="p-6 space-y-4">
+        <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4">
           {/* Todo */}
           <div>
             <label
@@ -186,7 +189,7 @@ export default function TodoForm({ onClose }) {
           </div>
 
           {/* Actions */}
-          <div className="flex gap-3 pt-2">
+          <div className="flex flex-col-reverse sm:flex-row gap-2.5 sm:gap-3 pt-2">
             <button
               type="submit"
               className="

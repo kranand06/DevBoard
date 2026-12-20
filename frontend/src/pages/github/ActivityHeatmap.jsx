@@ -53,12 +53,12 @@ export default function ActivityHeatmap({ contributionCalendar }) {
   const weeks = createWeeks(contributions);
 
   return (
-    <section className="rounded-xl border border-[#464554] bg-[#0b1326] p-5 transition-colors hover:border-[#c0c1ff]">
-      <div className="mb-5 flex items-start justify-between gap-4">
-        <div className="flex items-center gap-2">
-          <CalendarDays size={18} className="text-[#c0c1ff]" />
+    <section className="rounded-xl border border-[#464554] bg-[#0b1326] p-4 sm:p-5 transition-colors hover:border-[#c0c1ff] min-w-0">
+      <div className="mb-4 sm:mb-5 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+        <div className="flex items-center gap-2 min-w-0">
+          <CalendarDays size={18} className="text-[#c0c1ff] shrink-0" />
 
-          <div>
+          <div className="min-w-0">
             <h3 className="text-sm font-semibold text-[#dae2fd]">
               GitHub Activity
             </h3>
@@ -69,7 +69,7 @@ export default function ActivityHeatmap({ contributionCalendar }) {
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5">
+        <div className="flex items-center gap-1.5 shrink-0">
           <span className="mr-1 text-xs text-[#c7c4d7]">Less</span>
 
           {LEVEL_COLORS.map((color, index) => (

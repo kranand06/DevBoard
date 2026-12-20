@@ -23,7 +23,7 @@ export default function CodeforcesPage() {
 
       <div className="relative z-10">
         <ProfileHeader codeforcesdata={codeforcesdata} />
-        <div className="grid grid-cols-1 gap-6">
+        <div className="grid grid-cols-1 gap-4 sm:gap-5 md:gap-6">
           <RatingTimeline ratingData={codeforcesdata?.ratingData} />
           <RecentContests ratingData={codeforcesdata?.ratingData} />
         </div>

@@ -130,9 +130,9 @@ export default function RatingChart({ contestHistory = [] }) {
   }, [filteredData]);
 
   return (
-    <BentoCard className="flex flex-col p-6 md:col-span-8">
-      <div className="mb-6 flex items-start justify-between gap-4">
-        <div>
+    <BentoCard className="flex flex-col p-4 sm:p-6 md:col-span-12 lg:col-span-8 min-w-0">
+      <div className="mb-5 sm:mb-6 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+        <div className="min-w-0">
           <h3 className="text-lg font-semibold text-[#dae2fd]">
             Rating Progression
           </h3>
@@ -142,7 +142,7 @@ export default function RatingChart({ contestHistory = [] }) {
           </p>
         </div>
 
-        <div className="flex gap-1.5">
+        <div className="flex gap-1.5 shrink-0">
           {ranges.map((item) => (
             <button
               key={item}

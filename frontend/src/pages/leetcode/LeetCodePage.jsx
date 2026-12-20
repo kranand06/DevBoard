@@ -34,24 +34,24 @@ export default function LeetCodePage() {
   return (
     <Layout title="LeetCode">
       {/* Page header */}
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
-        <div>
-          <h2 className="text-[48px] font-bold text-[#dae2fd] font-['Plus_Jakarta_Sans'] flex items-center gap-3 leading-tight">
+      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6 sm:mb-8">
+        <div className="min-w-0">
+          <h2 className="text-3xl sm:text-4xl lg:text-[48px] font-bold text-[#dae2fd] font-['Plus_Jakarta_Sans'] flex flex-wrap items-center gap-2 sm:gap-3 leading-tight">
             LeetCode Overview
             <span className="text-[10px] bg-[#4edea3]/15 text-[#4edea3] px-2 py-1 rounded border border-[#4edea3]/30 align-middle font-['JetBrains_Mono']">
               PRO
             </span>
           </h2>
-          <p className="text-[16px] text-[#c7c4d7] mt-2">Tracking progress and daily streaks for @{leetcodedata?.username ?? 'user'}.</p>
+          <p className="text-sm sm:text-[16px] text-[#c7c4d7] mt-2 break-words">Tracking progress and daily streaks for @{leetcodedata?.username ?? 'user'}.</p>
         </div>
-        <a href='https://leetcode.com/problemset/' target='_blank' className="bg-[#4edea3] text-[#003824] text-[14px] font-semibold px-4 py-2 rounded-lg hover:bg-[#6ffbbe] transition-colors flex items-center gap-2 w-fit">
+        <a href='https://leetcode.com/problemset/' target='_blank' className="bg-[#4edea3] text-[#003824] text-[14px] font-semibold px-4 py-2 rounded-lg hover:bg-[#6ffbbe] transition-colors flex items-center justify-center gap-2 w-full sm:w-fit shrink-0">
           <span className="material-symbols-outlined text-sm">play_arrow</span>
           Start Session
         </a>
       </div>
 
       {/* Bento grid */}
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-6">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 md:gap-6">
         <SolvedWidget total={leetcodedata?.submitStats?.acSubmissionNum} allTimeStats={leetcodedata?.allQuestionsCount?.[0].count} />
         <GlobalRank rank={leetcodedata?.profile?.ranking ?? 0} />
         <RecentActivity questions={leetcodedata?.recentSolvedQuestions} />

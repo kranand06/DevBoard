@@ -1,5 +1,6 @@
 import { useContext, useState } from 'react';
-import { RefreshCw, Bell, Menu } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { RefreshCw, Menu } from 'lucide-react';
 import { UserContext } from '../context/UserContext';
 import { DevContext } from '../context/DevContext';
 
@@ -12,12 +13,12 @@ function getInitials(name = '') {
     .slice(0, 2);
 }
 
-export default function Header({ title, subtitle }) {
+export default function Header({ title, subtitle, onMenuClick }) {
 
   const { user } = useContext(UserContext);
   const { refreshData } = useContext(DevContext);
+  const navigate = useNavigate();
   const [syncing, setSyncing] = useState(false);
-  const [hasNotifications] = useState(true);
 
   const displayName = user?.name || user?.login || 'Developer';
   const initials = getInitials(displayName);
@@ -36,7 +37,18 @@ export default function Header({ title, subtitle }) {
                  border-b border-[#464554] backdrop-blur-md"
       style={{ backgroundColor: 'rgba(11,19,38,0.80)' }}
     >
-      <div className="flex items-center gap-3 min-w-0">
+      <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
+        {/* Mobile menu toggle */}
+        <button
+          type="button"
+          onClick={onMenuClick}
+          className="md:hidden flex items-center justify-center w-9 h-9 rounded-lg
+                     text-[#dae2fd] hover:bg-[#222a3d] transition-colors flex-shrink-0"
+          aria-label="Open navigation menu"
+        >
+          <Menu size={20} />
+        </button>
+
         <div className="min-w-0">
           <h1
             className="text-base md:text-lg font-semibold truncate leading-tight"
@@ -56,7 +68,7 @@ export default function Header({ title, subtitle }) {
       </div>
 
       {/* ── Right: actions + user identity ────────────────────────────── */}
-      <div className="flex items-center gap-2 md:gap-3 flex-shrink-0 ml-4">
+      <div className="flex items-center gap-1.5 sm:gap-2 md:gap-3 flex-shrink-0 ml-2 sm:ml-4">
         {/* Sync button */}
         <button
           onClick={handleSync}
@@ -72,21 +84,6 @@ export default function Header({ title, subtitle }) {
           />
         </button>
 
-        {/* Notification bell with red-dot badge */}
-        {/* <button
-          className="relative flex items-center justify-center w-9 h-9 rounded-lg
-                     text-[#dae2fd] hover:bg-[#222a3d] transition-colors"
-          aria-label="Notifications"
-        >
-          <Bell size={17} style={{ color: '#dae2fd' }} />
-          {hasNotifications && (
-            <span
-              className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full ring-2"
-              style={{ backgroundColor: '#ffb4ab', ringColor: '#0b1326' }}
-            />
-          )}
-        </button> */}
-
         {/* Vertical divider */}
         <div
           className="hidden md:block w-px h-6 mx-1 flex-shrink-0"
@@ -94,7 +91,12 @@ export default function Header({ title, subtitle }) {
         />
 
         {/* Avatar + username */}
-        <div className="hidden md:flex items-center gap-2.5">
+        <button
+          type="button"
+          onClick={() => navigate('/profile')}
+          className="flex items-center gap-2.5 rounded-lg p-0.5 md:px-1.5 md:py-1 hover:bg-[#222a3d] transition-colors"
+          aria-label="Open profile settings"
+        >
           {/* Avatar circle with initials */}
           <div
             className="w-8 h-8 rounded-full flex items-center justify-center
@@ -104,12 +106,12 @@ export default function Header({ title, subtitle }) {
             {initials}
           </div>
           <span
-            className="text-sm font-medium truncate max-w-[120px]"
+            className="hidden md:inline text-sm font-medium truncate max-w-[120px]"
             style={{ color: '#dae2fd' }}
           >
             {displayName}
           </span>
-        </div>
+        </button>
       </div>
     </header>
   );

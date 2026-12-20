@@ -10,7 +10,7 @@ import GoalsCard from './GoalsCard';
 export default function DashboardPage() {
   return (
     <Layout title="Dashboard">
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 max-w-[1600px] mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 md:gap-6 max-w-[1600px] mx-auto">
         <GitHubSummaryCard />
         <LeetCodeSummaryCard />
         <CompetitiveProgrammingCard />

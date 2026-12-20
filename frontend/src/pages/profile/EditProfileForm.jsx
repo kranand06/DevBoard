@@ -51,9 +51,9 @@ export default function EditProfileForm({ onClose }) {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4 backdrop-blur-sm">
-      <div className="w-full max-w-md overflow-hidden rounded-3xl border border-slate-700/70 bg-[#111827] shadow-2xl shadow-black/40">
-        <div className="flex items-start justify-between border-b border-slate-700/70 px-6 pb-5 pt-6">
-          <div>
+      <div className="w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl border border-slate-700/70 bg-[#111827] shadow-2xl shadow-black/40">
+        <div className="flex items-start justify-between gap-3 border-b border-slate-700/70 px-4 sm:px-6 pb-4 sm:pb-5 pt-5 sm:pt-6">
+          <div className="min-w-0">
             <p className="text-xs font-medium uppercase tracking-[0.18em] text-violet-300">Developer profiles</p>
             <h3 className="mt-1 text-xl font-semibold text-white">Coding handles</h3>
             <p className="mt-1 text-sm text-slate-400">Add only the profiles you want to share.</p>
@@ -62,13 +62,13 @@ export default function EditProfileForm({ onClose }) {
             type="button"
             onClick={onClose}
             aria-label="Close"
-            className="rounded-xl p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white"
+            className="shrink-0 rounded-xl p-2 text-slate-400 transition hover:bg-slate-800 hover:text-white"
           >
             <X size={19} />
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4 px-6 py-5">
+        <form onSubmit={handleSubmit} className="space-y-4 px-4 sm:px-6 py-5">
           {HANDLES.map(({ key, label, placeholder }) => (
             <label key={key} className="block">
               <span className="mb-1.5 block text-sm font-medium text-slate-200">{label}</span>
@@ -84,7 +84,7 @@ export default function EditProfileForm({ onClose }) {
             </label>
           ))}
 
-          <div className="flex gap-3 pt-2">
+          <div className="flex flex-col-reverse sm:flex-row gap-2.5 sm:gap-3 pt-2">
             <button
               type="button"
               onClick={onClose}

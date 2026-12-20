@@ -11,13 +11,13 @@ export default function GitHubProfileCard() {
 
 
   return (
-    <div className="bg-[#0b1326] border border-[#464554] rounded-xl hover:border-[#c0c1ff] transition-colors p-6 md:col-span-4 flex flex-col items-center justify-center gap-4">
+    <div className="bg-[#0b1326] border border-[#464554] rounded-xl hover:border-[#c0c1ff] transition-colors p-5 sm:p-6 md:col-span-6 lg:col-span-4 min-w-0 flex flex-col items-center justify-center gap-4">
       {/* ── Avatar ─────────────────────────────────────────────────────── */}
       <div className="relative">
         <img
           src={avatarUrl}
           alt={`${name}'s avatar`}
-          className="w-24 h-24 rounded-full object-cover"
+          className="w-20 h-20 sm:w-24 sm:h-24 rounded-full object-cover"
           style={{ border: '2px solid #c0c1ff' }}
           onError={(e) => {
             // Fallback to initials if avatar fails to load
@@ -27,10 +27,10 @@ export default function GitHubProfileCard() {
       </div>
 
       {/* ── Identity ───────────────────────────────────────────────────── */}
-      <div className="text-center">
-        <p className="text-base font-bold" style={{ color: '#dae2fd' }}>{name}</p>
-        <p className="text-sm mt-0.5" style={{ color: '#c0c1ff' }}>@{username}</p>
-        <p className="text-sm mt-0.5" style={{ color: '#c0c1ff' }}>{bio}</p>
+      <div className="text-center w-full min-w-0">
+        <p className="text-base font-bold break-words" style={{ color: '#dae2fd' }}>{name}</p>
+        <p className="text-sm mt-0.5 break-all" style={{ color: '#c0c1ff' }}>@{username}</p>
+        <p className="text-sm mt-1 break-words" style={{ color: '#c0c1ff' }}>{bio}</p>
       </div>
 
       {/* ── Stats Row ──────────────────────────────────────────────────── */}

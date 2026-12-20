@@ -119,13 +119,13 @@ export default function LeetCodeHeatmap({ userCalendar }) {
   const streak = userCalendar?.streak || 0;
 
   return (
-    <BentoCard className="md:col-span-12 p-6 overflow-x-auto">
-    <section className="rounded-xl border border-[#464554] bg-[#0b1326] p-5 transition-colors hover:border-[#ffa116]">
-      <div className="mb-5 flex items-start justify-between gap-4">
-        <div className="flex items-center gap-2">
-          <CalendarDays size={18} className="text-[#ffa116]" />
+    <BentoCard className="md:col-span-12 p-4 sm:p-6 min-w-0">
+    <section className="rounded-xl border border-[#464554] bg-[#0b1326] p-4 sm:p-5 transition-colors hover:border-[#ffa116] min-w-0">
+      <div className="mb-4 sm:mb-5 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+        <div className="flex items-center gap-2 min-w-0">
+          <CalendarDays size={18} className="text-[#ffa116] shrink-0" />
 
-          <div>
+          <div className="min-w-0">
             <h3 className="text-sm font-semibold text-[#dae2fd]">
               LeetCode Activity
             </h3>
@@ -136,15 +136,15 @@ export default function LeetCodeHeatmap({ userCalendar }) {
           </div>
         </div>
 
-        <div className="flex items-center gap-1.5 rounded-lg bg-[#222a3d] px-3 py-1.5">
+        <div className="flex items-center gap-1.5 rounded-lg bg-[#222a3d] px-3 py-1.5 self-start shrink-0">
           <Flame size={15} className="text-[#ffa116]" />
-          <span className="text-xs font-medium text-[#dae2fd]">
+          <span className="text-xs font-medium text-[#dae2fd] whitespace-nowrap">
             {streak} day streak
           </span>
         </div>
       </div>
 
-      <div className="mb-4 flex items-center justify-end gap-1.5">
+      <div className="mb-4 flex items-center justify-start sm:justify-end gap-1.5">
         <span className="mr-1 text-xs text-[#c7c4d7]">Less</span>
 
         {LEVEL_COLORS.map((color, index) => (

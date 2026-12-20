@@ -124,9 +124,9 @@ export default function RatingTimeline({ ratingData = [] }) {
   }, [filteredData]);
 
   return (
-    <BentoCard className="flex min-h-[320px] flex-col p-6 md:col-span-12">
-      <div className="mb-6 flex items-start justify-between gap-4">
-        <div>
+    <BentoCard className="flex min-h-[280px] sm:min-h-[320px] flex-col p-4 sm:p-6 md:col-span-12 min-w-0">
+      <div className="mb-5 sm:mb-6 flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+        <div className="min-w-0">
           <h3 className="text-lg font-semibold text-[#dae2fd]">
             Rating Timeline
           </h3>
@@ -136,7 +136,7 @@ export default function RatingTimeline({ ratingData = [] }) {
           </p>
         </div>
 
-        <div className="flex gap-1.5">
+        <div className="flex gap-1.5 shrink-0">
           {ranges.map((item) => (
             <button
               key={item}

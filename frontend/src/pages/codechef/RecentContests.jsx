@@ -37,9 +37,9 @@ export default function RecentContests({ contestHistory = [] }) {
   const latestRating = latestContest?.rating || 0;
 
   return (
-    <BentoCard className="flex flex-col p-6 md:col-span-4">
-      <div className="mb-5 flex items-start justify-between">
-        <div>
+    <BentoCard className="flex flex-col p-5 sm:p-6 md:col-span-12 lg:col-span-4 min-w-0">
+      <div className="mb-5 flex items-start justify-between gap-3">
+        <div className="min-w-0">
           <h3 className="text-lg font-semibold text-[#dae2fd]">
             Recent Contests
           </h3>
@@ -49,7 +49,7 @@ export default function RecentContests({ contestHistory = [] }) {
           </p>
         </div>
 
-        <div className="rounded-lg bg-[#ffb95f]/10 p-2">
+        <div className="rounded-lg bg-[#ffb95f]/10 p-2 shrink-0">
           <Trophy size={20} className="text-[#ffb95f]" />
         </div>
       </div>
@@ -81,21 +81,21 @@ export default function RecentContests({ contestHistory = [] }) {
             return (
               <div
                 key={contest.contestCode}
-                className="flex items-center justify-between rounded-lg border border-transparent bg-[#222a3d]/50 p-3 transition-colors hover:border-[#464554] hover:bg-[#222a3d]"
+                className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 rounded-lg border border-transparent bg-[#222a3d]/50 p-3 transition-colors hover:border-[#464554] hover:bg-[#222a3d]"
               >
-                <div className="min-w-0">
+                <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium text-[#dae2fd]">
                     {contest.contestName}
                   </p>
 
                   <div className="mt-1 flex items-center gap-1.5 text-[11px] text-[#c7c4d7]">
-                    <CalendarDays size={12} />
+                    <CalendarDays size={12} className="shrink-0" />
                     {formatDate(contest.endDate)}
                   </div>
                 </div>
 
-                <div className="ml-3 flex shrink-0 items-center gap-4">
-                  <div className="text-right">
+                <div className="flex shrink-0 items-center justify-between sm:justify-end gap-4 sm:ml-3 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#464554]/40">
+                  <div className="text-left sm:text-right">
                     <p className="text-sm font-semibold text-[#dae2fd]">
                       {contest.rating}
                     </p>

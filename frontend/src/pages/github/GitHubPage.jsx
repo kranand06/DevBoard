@@ -34,24 +34,24 @@ export default function GitHubPage() {
 
   return (
     <Layout title="GitHub Workspace">
-      <div className="grid grid-cols-1 md:grid-cols-12 gap-6 max-w-[1600px] mx-auto">
+      <div className="grid grid-cols-1 md:grid-cols-12 gap-4 sm:gap-5 md:gap-6 max-w-[1600px] mx-auto">
         {/* Row 1 */}
         <GitHubProfileCard  />
         <LanguageBreakdown languages={githubdata?.languages} />
         <ContributionStats contributions={githubdata?.contriCalendar?.total?.lastYear}/>
 
         {/* Heatmap */}
-        <BentoCard className="md:col-span-12 p-6 overflow-x-auto">
+        <BentoCard className="md:col-span-12 p-4 sm:p-6 min-w-0">
           <ActivityHeatmap contributionCalendar={githubdata?.contriCalendar} title="Activity Heatmap" />
         </BentoCard>
 
         {/* Repos header */}
-        <div className="md:col-span-12 flex items-center justify-between">
-          <h3 className="text-[18px] font-semibold text-[#dae2fd] font-['Plus_Jakarta_Sans'] flex items-center gap-2">
+        <div className="md:col-span-12 flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-[17px] sm:text-[18px] font-semibold text-[#dae2fd] font-['Plus_Jakarta_Sans'] flex items-center gap-2">
             <span className="material-symbols-outlined text-[#c0c1ff]">folder_open</span>
             Top Repositories
           </h3>
-          <a href={"https://github.com/"+githubdata?.username+"?tab=repositories"} target="_blank" rel="noopener noreferrer" className="text-[12px] text-[#c0c1ff] hover:text-[#e1e0ff] transition-colors font-['JetBrains_Mono']">
+          <a href={"https://github.com/"+githubdata?.username+"?tab=repositories"} target="_blank" rel="noopener noreferrer" className="text-[12px] text-[#c0c1ff] hover:text-[#e1e0ff] transition-colors font-['JetBrains_Mono'] whitespace-nowrap">
             View All →
           </a>
         </div>

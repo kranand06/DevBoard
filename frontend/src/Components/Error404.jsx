@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 export default function Error404() {
   return (
     <main
-      className="relative flex min-h-screen items-center justify-center overflow-hidden px-6"
+      className="relative flex min-h-screen items-center justify-center overflow-hidden px-4 py-10 sm:px-6"
       style={{ backgroundColor: '#0b1326' }}
     >
       <div
@@ -24,7 +24,7 @@ export default function Error404() {
           ERROR 404
         </p>
 
-        <h1 className="mt-4 text-4xl font-bold text-[#dae2fd] md:text-5xl">
+        <h1 className="mt-4 text-3xl font-bold text-[#dae2fd] sm:text-4xl md:text-5xl">
           Page not found
         </h1>
 
@@ -52,7 +52,7 @@ export default function Error404() {
           </button>
         </div>
 
-        <div className="mt-10 rounded-lg border border-[#464554] bg-[#222a3d]/50 px-4 py-3 text-left font-['JetBrains_Mono'] text-xs text-[#c7c4d7]">
+        <div className="mt-10 rounded-lg border border-[#464554] bg-[#222a3d]/50 px-4 py-3 text-left font-['JetBrains_Mono'] text-xs text-[#c7c4d7] break-words">
           <span className="text-[#4edea3]">devboard@system:~$</span>{' '}
           route_not_found
         </div>

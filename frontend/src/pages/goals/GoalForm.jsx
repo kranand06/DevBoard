@@ -59,9 +59,9 @@ export default function GoalForm({ goal, onClose }) {
 
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-            <div className="w-full max-w-lg bg-[#222a3d] border border-[#464554] rounded-2xl shadow-2xl">
+            <div className="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-[#222a3d] border border-[#464554] rounded-2xl shadow-2xl">
                 {/* Header */}
-                <div className="flex items-center justify-between p-6 border-b border-[#464554]">
+                <div className="flex items-center justify-between p-4 sm:p-6 border-b border-[#464554]">
                     <h3 className="text-[18px] font-semibold text-[#dae2fd] font-['Plus_Jakarta_Sans']">
                         {isEditing ? 'Edit Goal' : 'New Goal'}
                     </h3>
@@ -71,10 +71,10 @@ export default function GoalForm({ goal, onClose }) {
                 </div>
 
                 {/* Form */}
-                <form onSubmit={handleSubmit} className="p-6 space-y-4">
+                <form onSubmit={handleSubmit} className="p-4 sm:p-6 space-y-4">
                     {field('Title', 'goal', 'text', { placeholder: 'Goal title…', required: true })}
 
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
 
                         {/* Status */}
                         <div>
@@ -107,7 +107,7 @@ export default function GoalForm({ goal, onClose }) {
 
 
                     {/* Actions */}
-                    <div className="flex gap-3 pt-2">
+                    <div className="flex flex-col-reverse sm:flex-row gap-2.5 sm:gap-3 pt-2">
                         <button
                             type="submit"
                             className="flex-1 bg-[#c0c1ff] text-[#0d0096] font-semibold py-2.5 rounded-lg hover:bg-[#e1e0ff] transition-colors text-[14px]"

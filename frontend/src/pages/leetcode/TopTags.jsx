@@ -28,9 +28,9 @@ export default function TopTags({ tagProblemCounts = {} }) {
 
   const tags = Object.values(tagProblemCounts).flat();
   return (
-    <BentoCard className="p-6 md:col-span-4">
-      <div className="mb-5 flex items-start justify-between">
-        <div>
+    <BentoCard className="p-5 sm:p-6 md:col-span-12 lg:col-span-4">
+      <div className="mb-5 flex flex-wrap items-start justify-between gap-2">
+        <div className="min-w-0">
           <h3 className="text-lg font-semibold text-[#dae2fd]">
             Top Tags
           </h3>
@@ -40,7 +40,7 @@ export default function TopTags({ tagProblemCounts = {} }) {
           </p>
         </div>
 
-        <span className="rounded-lg bg-[#4edea3]/10 px-2.5 py-1 text-xs font-medium text-[#4edea3]">
+        <span className="rounded-lg bg-[#4edea3]/10 px-2.5 py-1 text-xs font-medium text-[#4edea3] whitespace-nowrap shrink-0">
           Top {topTags.length}
         </span>
       </div>

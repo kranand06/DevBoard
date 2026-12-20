@@ -6,8 +6,8 @@ import { Link } from 'react-router-dom';
 function NotesPage() {
   return (
     <Layout title="Notes">
-      <div className="min-h-screen bg-[#0d1528] text-[#dae2fd] flex items-center justify-center px-4">
-      <div className="max-w-md w-full bg-[#111a2d] border border-[#252e43] rounded-2xl p-8 text-center shadow-2xl">
+      <div className="min-h-[calc(100vh-120px)] rounded-2xl bg-[#0d1528] text-[#dae2fd] flex items-center justify-center px-4 py-10">
+      <div className="max-w-md w-full bg-[#111a2d] border border-[#252e43] rounded-2xl p-6 sm:p-8 text-center shadow-2xl">
         
         {/* Badge */}
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#c0c1ff]/10 text-[#c0c1ff] text-xs font-medium mb-6 border border-[#c0c1ff]/20">

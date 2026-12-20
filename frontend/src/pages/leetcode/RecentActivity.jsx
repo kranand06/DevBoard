@@ -16,9 +16,9 @@ export default function RecentActivity({
   questions = [],
 }) {
   return (
-    <BentoCard className="md:col-span-8 p-6 flex flex-col justify-between relative overflow-hidden group min-h-[200px]">
-      <div className="mb-5 flex items-start justify-between">
-        <div>
+    <BentoCard className="md:col-span-12 lg:col-span-8 p-5 sm:p-6 flex flex-col justify-between relative overflow-hidden group min-h-[200px]">
+      <div className="mb-5 flex flex-wrap items-start justify-between gap-2">
+        <div className="min-w-0">
           <h3 className="text-lg font-semibold text-[#dae2fd]">
             Recently Solved
           </h3>
@@ -28,7 +28,7 @@ export default function RecentActivity({
           </p>
         </div>
 
-        <span className="rounded-lg bg-[#4edea3]/10 px-2.5 py-1 text-xs font-medium text-[#4edea3]">
+        <span className="rounded-lg bg-[#4edea3]/10 px-2.5 py-1 text-xs font-medium text-[#4edea3] whitespace-nowrap shrink-0">
           last 20 questions
         </span>
       </div>

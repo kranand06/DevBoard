@@ -61,7 +61,7 @@ const Login = () => {
 
     return (
         <BentoCard
-            className="relative min-h-screen flex flex-col items-center justify-center px-4 py-12"
+            className="relative min-h-screen flex flex-col items-center justify-center rounded-none border-0 px-4 py-8 sm:py-12"
             style={{ backgroundColor: '#0b1326' }}
         >
 
@@ -77,11 +77,11 @@ const Login = () => {
 
             {/* ── Auth Card ──────────────────────────────────────────────────────── */}
             <div
-                className="relative z-10  w-96  max-w-[420px] rounded-xl border border-[#464554]
+                className="relative z-10 w-full max-w-[420px] rounded-xl border border-[#464554]
                    glow-card spotlight-hover"
                 style={{ backgroundColor: '#222a3d' }}
             >
-                <div className="p-8">
+                <div className="p-6 sm:p-8">
                     {/* ── Header ─────────────────────────────────────────────────────── */}
                     <div className="flex flex-col items-center gap-3 mb-8">
                         {/* Terminal icon badge */}
